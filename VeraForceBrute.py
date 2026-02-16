@@ -1,5 +1,6 @@
 import platform
 import json
+import sys
 from pathlib import Path
 from typing import Final
 
@@ -67,7 +68,7 @@ def mount_advanced_veracrypt(vc_executable, volume_path, drive_letter, password)
         unmount_veracrypt(vc_executable=vc_executable, force=True)
         SystemExit(0)
     except subprocess.CalledProcessError as e:
-        print(f"Mount failed with exit code: {e.returncode} for password {password}")
+        print(f"Unable to mount {volume_path}, failed with exit code: {e.returncode} for password {password}")
 
 
 def extract_config(config) -> str:
@@ -117,6 +118,11 @@ if __name__ == "__main__":
     trial_combinations = config["trial_combinations"]
 
     all_combinations = get_powerset(trial_combinations)
+    encryped_file = sys.argv[:][1]
+    if not os.path.exists(encryped_file):
+        print(f"Encrypted file {encryped_file} not found.")
+        SystemExit(1)
+
     for a_combination in all_combinations[:]:
         length_of_set = len(a_combination)
         permutation = ""
@@ -124,8 +130,7 @@ if __name__ == "__main__":
             permutation = permutation.join(a_combination)
 
         password = f"{base_password}{permutation}"
-        print(password)
         mount_advanced_veracrypt(vc_executable=veracrypt_executable,
-                                 volume_path=r"D:\acm2p.log",
+                                 volume_path=fr"{encryped_file}",
                                  drive_letter=mount_point,
                                  password=password)
