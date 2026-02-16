@@ -1,0 +1,19 @@
+{
+  "default": {
+    "mount_point": "A",
+    "veracrypt_executable": "C:\\Program Files\\VeraCrypt\\Veracrypt.exe",
+    "base_password": "test_password",
+    "trial_combinations": [
+      "1",
+      "!",
+      "?",
+      "3@"
+    ]
+  },
+  "user_defined": {
+    "mount_point": "",
+    "veracrypt_executable": "",
+    "base_password": "",
+    "trial_combinations": []
+  }
+}

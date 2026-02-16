@@ -1,0 +1,19 @@
+{
+  "default": {
+    "mount_point": "/tmp/veracrypt/brute",
+    "veracrypt_executable": "/Applications/VeraCrypt.app/Contents/MacOS/VeraCrypt",
+    "base_password": "test_password",
+    "trial_combinations": [
+      "1",
+      "!",
+      "?",
+      "3@"
+    ]
+  },
+  "user_defined": {
+    "mount_point": "Use a custom mount point",
+    "veracrypt_executable": "Add location to your executable location",
+    "base_password": "Input your test password",
+    "trial_combinations": ["Use your own password combinations as array here"]
+  }
+}
